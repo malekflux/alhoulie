@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>الحُلى | شاشات العرض التفاعلية - ALHOULIE Signage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="signage-viewport" id="viewport">
+    
+    <!-- AlHoulie Geometric Identity Watermark -->
+    <div class="brand-geometry-watermark">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="200" cy="200" r="195" fill="none" opacity="0.3" stroke="currentColor" stroke-dasharray="6,4" stroke-width="0.5" />
+  <circle cx="200" cy="200" r="185" fill="none" opacity="0.6" stroke="currentColor" stroke-width="1" />
+  <circle cx="200" cy="200" r="180" fill="none" opacity="0.4" stroke="currentColor" stroke-dasharray="2,2" stroke-width="0.5" />
+  <rect height="250" width="250" fill="none" opacity="0.7" stroke="currentColor" stroke-width="1.25" transform="rotate(0, 200, 200)" x="75" y="75" />
+  <rect height="250" width="250" fill="none" opacity="0.7" stroke="currentColor" stroke-width="1.25" transform="rotate(45, 200, 200)" x="75" y="75" />
+  <line stroke="currentColor" stroke-dasharray="4,6" stroke-width="0.5" opacity="0.4" x1="200" x2="200" y1="5" y2="395" />
+  <line stroke="currentColor" stroke-dasharray="4,6" stroke-width="0.5" opacity="0.4" x1="5" x2="395" y1="200" y2="200" />
+  <circle cx="200" cy="200" r="110" fill="none" opacity="0.7" stroke="currentColor" stroke-width="1.25" />
+  <circle cx="200" cy="200" r="45" fill="none" opacity="0.8" stroke="currentColor" stroke-width="1" />
+  <circle cx="200" cy="200" fill="currentColor" opacity="0.8" r="4" stroke="none" />
+</svg>
+    </div>
+
+    <!-- Luxury Brass Corner Brackets -->
+    <div class="corner-bracket bracket-tl"></div>
+    <div class="corner-bracket bracket-tr"></div>
+    <div class="corner-bracket bracket-bl"></div>
+    <div class="corner-bracket bracket-br"></div>
+
+    <div class="light-ray-sweep"></div>
+    <canvas id="gold-canvas"></canvas>
+
+    <!-- Top Header -->
+    <header class="header-brand">
+      <img src="assets/logo.png" alt="الحُلى" class="brand-logo-img">
+      <h1 class="brand-name-ar">الحُلى</h1>
+      <div class="brand-name-en">ALHOULIE FINE ACCESSORIES</div>
+      <div class="branch-location-badge">
+        <span class="branch-live-dot"></span>
+        <span class="branch-name-text">ميراج مول • سيتي ستارز • الرحاب</span>
+      </div>
+    </header>
+
+    <!-- Slides -->
+    <section class="slides-stage" id="slidesContainer"></section>
+
+    <!-- Bottom Continuous Loop Bar -->
+    <div class="bottom-loop-bar">
+      <div class="bottom-loop-fill" id="loopProgress"></div>
+    </div>
+
+    <!-- Floating Tools -->
+    <div class="nav-tools">
+      <button class="tool-btn" id="fsToggle">⛶ شاشة كاملة</button>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

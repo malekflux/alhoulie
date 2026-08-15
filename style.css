@@ -1,0 +1,555 @@
+/* ==========================================================================
+   ALHOULIE LUXURY SIGNAGE SYSTEM (V2 - CLEAN LUXE & SIMPLE REFINED)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Cinzel:wght@400;600;700&display=swap');
+
+@font-face {
+  font-family: 'Qahwa Arabic';
+  src: url('fonts/Qahwa-Arabic-Medium.otf') format('opentype'),
+       url('fonts/Qahwa.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-dark: #0A0807;
+  --surface-dark: rgba(18, 14, 12, 0.75);
+  --primary-gold: #E5C158;
+  --accent-gold: #FAD86A;
+  --gold-dark: #B88E28;
+  --gold-gradient: linear-gradient(135deg, #E5C158 0%, #FAD86A 50%, #B88E28 100%);
+  --gold-text-grad: linear-gradient(135deg, #FFF1C5 0%, #E5C158 50%, #D4AF37 100%);
+  
+  --text-main: #F7F3ED;
+  --text-muted: rgba(247, 243, 237, 0.75);
+  --border-gold: rgba(229, 193, 88, 0.35);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  
+  --font-ar: 'Qahwa Arabic', 'Cairo', 'Amiri', sans-serif;
+  --font-en: 'Playfair Display', 'Cinzel', serif;
+  --font-body-en: 'Manrope', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  font-family: var(--font-ar);
+  color: var(--text-main);
+  direction: rtl;
+}
+
+/* Master Screen Wrapper */
+.signage-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #181310 0%, #0c0908 60%, #050404 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Luxury Sacred Geometric Background Watermark (from AlHoulie Brand Identity) */
+.brand-geometry-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vmin;
+  height: 90vmin;
+  opacity: 0.045;
+  color: var(--primary-gold);
+  pointer-events: none;
+  z-index: 1;
+  animation: slowWatermarkSpin 240s linear infinite;
+}
+
+.brand-geometry-watermark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Elegant Corner Brackets */
+.corner-bracket {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--primary-gold);
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.bracket-tl { top: 25px; left: 25px; border-right: none; border-bottom: none; }
+.bracket-tr { top: 25px; right: 25px; border-left: none; border-bottom: none; }
+.bracket-bl { bottom: 25px; left: 25px; border-right: none; border-top: none; }
+.bracket-br { bottom: 25px; right: 25px; border-left: none; border-top: none; }
+
+/* Subtle Gold Dust Canvas */
+#gold-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* Slides Layer */
+.slides-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.slide-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+  overflow: hidden;
+}
+
+.slide-item.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 5;
+}
+
+/* Ken Burns Smooth Cinematic Zoom */
+.slide-visual-bg {
+  position: absolute;
+  top: -4%;
+  left: -4%;
+  width: 108%;
+  height: 108%;
+  background-size: cover;
+  background-position: center center;
+  transform: scale(1.0);
+  transition: transform 7.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.slide-item.active .slide-visual-bg {
+  transform: scale(1.07) translate(-0.8%, -0.5%);
+}
+
+.slide-dimmer-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(15, 11, 9, 0.25) 0%, rgba(10, 8, 7, 0.7) 80%, rgba(5, 4, 3, 0.9) 100%),
+              linear-gradient(to top, rgba(10, 8, 7, 0.95) 0%, rgba(10, 8, 7, 0.2) 40%, rgba(10, 8, 7, 0.4) 80%, rgba(5, 4, 3, 0.85) 100%);
+  z-index: 2;
+}
+
+/* Top Branding Header */
+.header-brand {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-logo-img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(229, 193, 88, 0.45));
+  margin-bottom: 6px;
+}
+
+.brand-name-ar {
+  font-family: var(--font-ar);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: var(--gold-text-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.brand-name-en {
+  font-family: var(--font-en);
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--primary-gold);
+  opacity: 0.9;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.branch-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px;
+  background: rgba(22, 17, 14, 0.7);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  margin-top: 8px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.branch-live-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--primary-gold);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+.branch-name-text {
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* Refined Clean Editorial Info Box (Bottom) */
+.editorial-card {
+  position: absolute;
+  bottom: 55px;
+  right: 50px;
+  max-width: 580px;
+  background: rgba(18, 14, 11, 0.65);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 16px;
+  padding: 30px 34px;
+  z-index: 15;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7), inset 0 0 15px rgba(229,193,88,0.06);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s,
+              opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s;
+}
+
+.slide-item.active .editorial-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.editorial-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--primary-gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  background: rgba(229, 193, 88, 0.12);
+  border-right: 2px solid var(--primary-gold);
+  border-radius: 0 4px 4px 0;
+}
+
+.editorial-title {
+  font-family: var(--font-ar);
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.editorial-title span {
+  background: var(--gold-text-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.editorial-subtitle {
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.editorial-desc {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.editorial-gold-rule {
+  width: 50px;
+  height: 2px;
+  background: var(--gold-gradient);
+  margin-top: 18px;
+  border-radius: 2px;
+}
+
+/* Floating 1:1 Product Spotlight Card */
+.product-hero-card {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%) scale(0.92);
+  width: 310px;
+  background: rgba(20, 15, 12, 0.72);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 16px;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 25px rgba(229,193,88,0.1);
+  z-index: 18;
+  opacity: 0;
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s,
+              opacity 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
+}
+
+.slide-item.active .product-hero-card {
+  transform: translateY(-50%) scale(1);
+  opacity: 1;
+}
+
+.product-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #120e0b;
+  border: 1px solid rgba(229, 193, 88, 0.15);
+}
+
+.product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 6s ease;
+}
+
+.slide-item.active .product-img-box img {
+  transform: scale(1.05);
+}
+
+.product-pill-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--gold-gradient);
+  color: #0c0907;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.product-meta-content {
+  margin-top: 12px;
+  text-align: right;
+}
+
+.product-meta-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.product-meta-sub {
+  font-family: var(--font-en);
+  font-size: 11.5px;
+  color: var(--primary-gold);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+/* Bottom Continuous Loop Progress Bar */
+.bottom-loop-bar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  max-width: 750px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.bottom-loop-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 10px var(--primary-gold);
+  border-radius: 3px;
+}
+
+/* Floating Light Ray Shimmer */
+.light-ray-sweep {
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background: radial-gradient(circle at 50% 50%, rgba(229, 193, 88, 0.05) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 6;
+  animation: sweepAnim 20s infinite linear;
+}
+
+/* Autohiding Fullscreen Controls */
+.nav-tools {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  z-index: 100;
+  display: flex;
+  gap: 10px;
+  opacity: 0.15;
+  transition: opacity 0.3s;
+}
+
+.nav-tools:hover {
+  opacity: 1;
+}
+
+.tool-btn {
+  background: rgba(20, 16, 13, 0.8);
+  border: 1px solid var(--border-gold);
+  color: var(--primary-gold);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+
+.tool-btn:hover {
+  background: var(--primary-gold);
+  color: #0c0907;
+}
+
+/* ==========================================================================
+   PORTRAIT SCREEN ADJUSTMENTS (Mirage & City Stars: 93.5w x 70h cm / 9:16)
+   ========================================================================== */
+@media (max-aspect-ratio: 1/1), (orientation: portrait) {
+  .header-brand {
+    top: 50px;
+  }
+  
+  .brand-logo-img {
+    width: 105px;
+    height: 105px;
+  }
+
+  .brand-name-ar {
+    font-size: 32px;
+  }
+
+  .brand-name-en {
+    font-size: 12px;
+    letter-spacing: 6px;
+  }
+
+  .editorial-card {
+    bottom: 50px;
+    right: 5%;
+    left: 5%;
+    max-width: none;
+    padding: 26px 24px;
+    text-align: center;
+  }
+
+  .editorial-tag {
+    border-right: none;
+    border-radius: 4px;
+  }
+
+  .editorial-title {
+    font-size: 27px;
+  }
+
+  .editorial-gold-rule {
+    margin: 14px auto 0 auto;
+  }
+
+  .product-hero-card {
+    top: auto;
+    bottom: 270px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    width: 82%;
+    max-width: 320px;
+  }
+
+  .slide-item.active .product-hero-card {
+    transform: translateX(-50%) scale(1);
+  }
+
+  .bottom-loop-bar {
+    width: 85%;
+    bottom: 16px;
+  }
+}
+
+/* ==========================================================================
+   LANDSCAPE SCREEN ADJUSTMENTS (Al-Rehab: 16:9 / 1024x720)
+   ========================================================================== */
+@media (min-aspect-ratio: 1/1) and (min-width: 950px) {
+  .header-brand {
+    top: 40px;
+    right: 60px;
+    left: auto;
+    transform: none;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .product-hero-card {
+    left: 70px;
+    width: 330px;
+  }
+
+  .editorial-card {
+    bottom: 60px;
+    right: 60px;
+    max-width: 560px;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes sweepAnim {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slowWatermarkSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
